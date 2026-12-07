@@ -1,0 +1,6 @@
+// item.mon
+Name Str
+Price Num
+Qty Num
+
+Subtotal |self| self.Price * self.Qty

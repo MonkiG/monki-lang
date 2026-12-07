@@ -1,0 +1,21 @@
+// cart.mon
+Items [Item]
+discount Num
+
+enum State { Empty, Active, Paid(ref Str) }
+
+New || Cart { Items: [], discount: 0 }
+
+Add |self, item Item| self.Items.push(item)
+
+SetDiscount |self, d Num| self.discount = d
+
+Total |self| {
+  sub self.Items.reduce(|acc, i| acc + i.Subtotal(), 0)
+  sub - sub * self.discount
+}
+
+Status |self| match self.Items.length {
+  0 -> State.Empty
+  _ -> State.Active
+}

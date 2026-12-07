@@ -1,0 +1,78 @@
+// stats.mon — showcases loops, comments, interpolation and shorthand.
+/* Block comments span lines
+   /* and nest */
+   so commented-out code may contain comments. */
+
+/// Raw samples.
+Values [Num]
+label Str
+
+/// Creates an empty set with a label.
+New |label Str| Stats { Values: [], label }
+
+/// Adds every value from `xs`.
+AddAll |self, xs [Num]| for x in xs { self.Values.push(x) }
+
+/// Sum of the first `n` values.
+SumFirst |self, n Num| {
+  total 0
+  for i in n {
+    total += self.Values[i] ?? 0
+  }
+  total
+}
+
+/// Index of the first negative value, or -1.
+FirstNegative |self| {
+  found (-1)
+  for i, v in self.Values {
+    if v < 0 {
+      found = i
+      break
+    }
+  }
+  found
+}
+
+/// Counts non-zero values above `limit`.
+CountAbove |self, limit Num| {
+  count 0
+  for v in self.Values {
+    if v == 0 { continue }
+    if v > limit { count += 1 }
+  }
+  count
+}
+
+/// How many times `x` can be halved before dropping below 1.
+Halvings |x Num| {
+  n x
+  count 0
+  for n >= 1 {
+    n /= 2
+    count += 1
+  }
+  count
+}
+
+/// Smallest power of two greater than or equal to `x`.
+NextPow2 |x Num| {
+  p 1
+  for {
+    if p >= x { break }
+    p *= 2
+  }
+  p
+}
+
+/// Counts the vowels in the label.
+vowels |self| {
+  n 0
+  for c in self.label {
+    if "aeiou".includes(c) { n += 1 }
+  }
+  n
+}
+
+/// Human-readable summary.
+Summary |self| "{self.label}: {self.Values.length} values, {self.vowels()} vowels"
